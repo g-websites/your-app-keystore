@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>签名证书管理器</title>
+  <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/>
+            <circle cx="12" cy="10.6" r="1.9"/>
+            <path d="M12 12.5v3.4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">签名证书管理器</div>
+          <div class="brand-sub">Keystore Manager</div>
+        </div>
+      </div>
+
+      <div class="nav-label">证书筛选</div>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-filter="all">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+          <span class="nav-text">全部证书</span>
+          <span class="nav-count" data-count="all">0</span>
+        </button>
+        <button class="nav-item" data-filter="valid">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+          <span class="nav-text">有效</span>
+          <span class="nav-count" data-count="valid">0</span>
+        </button>
+        <button class="nav-item" data-filter="expiring">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg></span>
+          <span class="nav-text">即将过期</span>
+          <span class="nav-count" data-count="expiring">0</span>
+        </button>
+        <button class="nav-item" data-filter="expired">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg></span>
+          <span class="nav-text">已过期</span>
+          <span class="nav-count" data-count="expired">0</span>
+        </button>
+        <button class="nav-item" data-filter="missing">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 016.5 5h11A2.5 2.5 0 0120 7.5v9a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 16.5v-9z"/><path d="M4 10h16"/></svg></span>
+          <span class="nav-text">文件缺失</span>
+          <span class="nav-count" data-count="missing">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-tip">
+        <div class="tip-title">数据目录</div>
+        <div class="tip-path" id="sidebarDataDir">—</div>
+      </div>
+      <div class="sidebar-actions">
+        <button class="side-btn" id="btnOpenData">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2.5 2.5 0 016 5h3.6l2 2.2H18a2.5 2.5 0 012.5 2.5v7.8A2.5 2.5 0 0118 20H6a2.5 2.5 0 01-2.5-2.5v-10z"/></svg>
+          <span>打开数据目录</span>
+        </button>
+        <button class="side-btn" id="btnSettings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 01-4 0v-.2a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 010-4h.2a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5V3a2 2 0 014 0v.2a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1h.2a2 2 0 010 4h-.2a1.6 1.6 0 00-1.5 1z"/></svg>
+          <span>设置</span>
+        </button>
+      </div>
+      <div class="keytool-pill" id="keytoolPill">
+        <span class="status-dot"></span>
+        <span class="keytool-text" id="keytoolText">正在检测 keytool…</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>签名证书</h1>
+          <p class="subtitle">用 JDK keytool 生成与管理 Android 签名证书，并在 data 目录下输出 jks 与 keystore.properties</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnImport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
+            <span>导入已有证书</span>
+          </button>
+          <button class="btn btn-primary" id="btnNew">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>新建证书</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>
+          <input id="searchInput" type="text" placeholder="搜索证书名称、数据目录、别名或 SHA-256 指纹" autocomplete="off" spellcheck="false" />
+          <button id="searchClear" class="search-clear hidden" title="清空搜索">×</button>
+        </div>
+        <button class="data-chip" id="dataChip" title="点击打开数据目录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2.5 2.5 0 016 5h3.6l2 2.2H18a2.5 2.5 0 012.5 2.5v7.8A2.5 2.5 0 0118 20H6a2.5 2.5 0 01-2.5-2.5v-10z"/></svg>
+          <span class="mono" id="dataChipText">data</span>
+        </button>
+      </section>
+
+      <section class="list" id="list"></section>
+    </main>
+
+    <div id="backdrop" class="backdrop hidden"></div>
+    <aside id="drawer" class="drawer" aria-hidden="true"></aside>
+    <div id="modal" class="modal-layer hidden"></div>
+    <div id="toasts" class="toasts"></div>
+  </div>
+  <script src="/main.js"></script>
+</body>
+</html>

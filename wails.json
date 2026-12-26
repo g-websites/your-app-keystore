@@ -1,0 +1,17 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "your-app-keystore",
+  "outputfilename": "KeystoreManager",
+  "frontend:dir": "frontend",
+  "frontend:install": "",
+  "frontend:build": "",
+  "wailsjsdir": "./frontend",
+  "author": {
+    "name": "your-app-keystore"
+  },
+  "info": {
+    "productName": "签名证书管理器",
+    "productVersion": "1.0.0",
+    "comments": "基于 Go + Wails + JDK keytool + SQLite 的 Android 签名证书管理工具"
+  }
+}
